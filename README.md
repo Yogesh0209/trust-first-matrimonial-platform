@@ -103,7 +103,9 @@ Never commit real values.
 | `STORAGE_MODE` | `local` or `cloudinary` |
 | `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET` | Cloudinary credentials |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Razorpay test keys |
-| `MAIL_USERNAME`, `MAIL_PASSWORD` | Gmail SMTP (app password) for OTP emails |
+| `MAIL_USERNAME` | Sender address for OTP emails (must be a verified sender in Brevo) |
+| `BREVO_API_KEY` | Brevo API key; OTP emails are sent over HTTPS (works on Render free). Without it the app falls back to Gmail SMTP |
+| `MAIL_PASSWORD` | Gmail app password, only used locally when `BREVO_API_KEY` is not set |
 | `OTP_LOG_CODE` | `true` prints OTP codes in the logs (demo only) |
 | `PORT` | Set by the host, defaults to 8080 |
 
@@ -117,7 +119,7 @@ Frontend: `VITE_API_URL` = backend base URL (no trailing slash).
 
 ## Known limitations
 - **Free-tier sleep:** the Render backend sleeps when idle; the first request can take up to 3 minutes.
-- **Email:** Render's free plan blocks outbound SMTP, so OTP emails are not delivered in production. With `OTP_LOG_CODE=true` the code is read from the service logs.
+- **Email:** OTP emails are sent through Brevo's free plan (about 300 per day); messages from a free Gmail sender may land in spam. Render's free plan blocks SMTP, which is why the HTTPS API is used.
 - **Payments:** Razorpay runs in test mode only (no real money).
 - **Rate limiting** is in memory, so it resets on restart and is per instance.
 - Design vs backend differences are listed in `frontend/BACKEND_GAPS.md`.
